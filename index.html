@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio de Camilo Echavarría</title>
+<meta name="claude:search" content="Portafolio de un desarrollador Python junior enfocado en automatización e inteligencia artificial. Muestra proyectos con su estado, experiencia, estudios, tecnologías y contacto, en una página clara con tema claro y oscuro.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* una columna; cada proyecto es una tarea de una cola, con su estado real */
+:root{--bg:#f4f6f8;--card:#fff;--ink:#14202b;--mute:#526272;--line:#d5dde5;--acc:#0b63c5;--ok:#1d7a46;--wip:#935a00;
+--t:"IBM Plex Sans",system-ui,sans-serif;--m:"IBM Plex Mono",ui-monospace,monospace;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#161f29;--ink:#e6edf3;--mute:#9dadbc;--line:#2b3947;--acc:#6db3ff;--ok:#5fd394;--wip:#f0b354;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#161f29;--ink:#e6edf3;--mute:#9dadbc;--line:#2b3947;--acc:#6db3ff;--ok:#5fd394;--wip:#f0b354;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--t)}
+main{max-width:720px;margin:0 auto;padding:40px 16px 56px;display:flex;flex-direction:column;gap:40px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:20px;margin:0 0 14px}
+h3{font-size:17px;margin:0;line-height:1.35}
+p{margin:8px 0 0}
+a{color:var(--acc)}
+a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rol{font:500 15px var(--m);color:var(--acc);margin-top:10px}
+.lead{font-size:18px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);text-decoration:none;font-weight:600}
+ul{margin:8px 0 0;padding-left:20px}
+.task{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:12px}
+.st{font:500 13px var(--m);color:var(--ok);display:block;margin-bottom:6px}
+.st.wip{color:var(--wip)}
+.tech{font:500 13px/1.7 var(--m);color:var(--mute)}
+.row{border-top:1px solid var(--line);padding:14px 0}
+.row span{color:var(--mute);font-size:14px;display:block}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px}
+dt{font-weight:600}
+dd{margin:0}
+.mail{overflow-wrap:anywhere;user-select:all}
+/* Acabado de gala (2026-12-25) */
+:root{--bg:#f7f5f0;--card:#fffdf9;--ink:#171a21;--mute:#575d69;--line:#e4ded0;--acc:#1d4f91;--oro:#a8863f;
+  --t:Inter,"Segoe UI",system-ui,sans-serif;--m:Inter,"Segoe UI",system-ui,sans-serif;--s:"Cormorant Garamond","Palatino Linotype",Georgia,serif}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0c10;--card:#13151b;--ink:#eeeae1;--mute:#a3a6b0;--line:#272a33;--acc:#d9bc7a;--oro:#d9bc7a}}
+:root[data-theme="dark"]{--bg:#0b0c10;--card:#13151b;--ink:#eeeae1;--mute:#a3a6b0;--line:#272a33;--acc:#d9bc7a;--oro:#d9bc7a}
+body{line-height:1.7}
+main{max-width:760px;padding:64px 20px 72px;gap:60px}
+header{text-align:center;padding-bottom:40px;border-bottom:1px solid var(--line);position:relative}
+header::after{content:"";position:absolute;left:50%;bottom:-2px;width:72px;height:3px;margin-left:-36px;background:var(--oro)}
+h1{font:700 clamp(36px,8vw,58px)/1.05 var(--s)}
+.rol{font-weight:600;font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-top:16px}
+.lead{max-width:54ch;margin:18px auto 0;color:var(--mute)}
+.links{justify-content:center;margin-top:26px}.links a{border-radius:99px;padding:0 24px;font-size:14px;letter-spacing:.04em;color:var(--ink)}
+.links a:hover{border-color:var(--oro)}
+.mail{font-size:14px;color:var(--mute);margin-top:12px}
+h2{display:flex;align-items:center;gap:16px;font:600 12px var(--t);letter-spacing:.3em;text-transform:uppercase;color:var(--oro);margin-bottom:22px}
+h2::after{content:"";flex:1;height:1px;background:var(--line)}
+h3{font:700 23px/1.25 var(--s)}
+.task{border-radius:14px;padding:26px 28px;margin-top:16px;box-shadow:0 14px 34px -28px #0008;transition:border-color .2s,transform .2s}
+.task:hover{border-color:var(--oro);transform:translateY(-2px)}
+.st{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.tech{font-size:12.5px;border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+li::marker{color:var(--oro)}
+.row{padding:18px 0}
+@media(max-width:600px){main{padding:36px 16px 48px;gap:44px}.task{padding:20px}}
+@media(prefers-reduced-motion:reduce){.task{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Camilo Echavarría Vanegas</h1>
+  <p class="rol">Desarrollador Python junior · automatización e IA</p>
+  <p class="lead">Construyo herramientas que hacen solas el trabajo repetitivo. Busco mi primer empleo como desarrollador, 100 % remoto, desde Colombia.</p>
+  <nav class="links" aria-label="Contacto">
+    <a href="https://github.com/Camilo889" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://www.linkedin.com/in/camilo-echavarria-dev/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="mailto:camiloechavarria0328@gmail.com">Escribirme</a>
+  </nav>
+  <p class="mail">camiloechavarria0328@gmail.com</p>
+</header>
+
+<section aria-labelledby="p">
+  <h2 id="p">Proyectos</h2>
+
+  <article class="task">
+    <span class="st">● en uso</span>
+    <h3>Nova: agentes de IA que producen videos para YouTube</h3>
+    <p>Lo diseñé y programé solo. Investiga, escribe el guion, genera voz e imágenes, monta el video y lo publica. Ha manejado 3 canales en 2 idiomas, con más de 25.000 vistas.</p>
+    <ul>
+      <li>Cola de tareas con prioridades para que los agentes trabajen en paralelo sin chocar.</li>
+      <li>Montaje con FFmpeg, subtítulos y versiones verticales automáticas.</li>
+      <li>Subida y programación con la API de YouTube (OAuth 2.0) y control de cuota.</li>
+      <li>Panel web propio con permisos, y pruebas con unittest.</li>
+    </ul>
+    <p class="tech">Python · FFmpeg · YouTube Data API v3 · OAuth 2.0 · código privado</p>
+  </article>
+
+  <article class="task">
+    <span class="st">● terminado, con pruebas</span>
+    <h3>De un CSV de ventas desordenado a un Excel con resumen</h3>
+    <p>Unifica fechas escritas de varias formas, entiende montos como <code>$1.234.567</code>, quita duplicados y entrega totales por producto y mes con gráfico.</p>
+    <p class="tech">Python · <a href="https://github.com/Camilo889/reporte-ventas-excel" target="_blank" rel="noopener">ver código</a></p>
+  </article>
+
+  <article class="task">
+    <span class="st">● terminado, con pruebas</span>
+    <h3>Cola de tareas para varios agentes</h3>
+    <p>Versión pequeña y abierta del núcleo de Nova. Usa escritura atómica y un bloqueo para que dos procesos no tomen la misma tarea.</p>
+    <p class="tech">Python, solo biblioteca estándar · <a href="https://github.com/Camilo889/nucleo-agentes" target="_blank" rel="noopener">ver código</a></p>
+  </article>
+
+  <article class="task">
+    <span class="st">● demo lista, 12 de 12 pruebas</span>
+    <h3>Asistente de chat para negocios</h3>
+    <p>Responde preguntas frecuentes, toma pedidos y pasa la conversación a una persona cuando hace falta. La demo no está conectada a un número real de WhatsApp.</p>
+    <p class="tech">JavaScript</p>
+  </article>
+
+  <article class="task">
+    <span class="st wip">◐ en desarrollo</span>
+    <h3>Inventario y tienda en línea para un almacén</h3>
+    <p>Catálogo, caja e inventario en una sola web para un negocio de ropa y hogar. Aún no está publicada.</p>
+    <p class="tech">HTML · JavaScript · SQL · Supabase · Netlify</p>
+  </article>
+</section>
+
+<section aria-labelledby="e">
+  <h2 id="e">Experiencia</h2>
+  <div class="row"><h3>Soporte de sistemas, etapa práctica</h3><span>Universidad Católica del Norte · enero a julio de 2026</span>
+    <p>Soporte a usuarios en Windows y Microsoft Office, instalación de equipos, redes e impresoras.</p></div>
+  <div class="row"><h3>Cajero y servicio al cliente</h3><span>Supermercado · julio a noviembre de 2026</span>
+    <p>Atención a muchos clientes y manejo de pagos con precisión, bajo presión.</p></div>
+</section>
+
+<section aria-labelledby="s">
+  <h2 id="s">Estudios</h2>
+  <div class="row"><h3>Ingeniería de Software</h3><span>Politécnico Grancolombiano · virtual · 6.º de 8 semestres</span></div>
+  <div class="row"><h3>Técnico en Programación de Software</h3><span>SENA · 2026</span></div>
+</section>
+
+<section aria-labelledby="t">
+  <h2 id="t">Con qué trabajo</h2>
+  <dl>
+    <dt>Lenguajes</dt><dd>Python, SQL, JavaScript, HTML y CSS</dd>
+    <dt>Herramientas</dt><dd>Git, FFmpeg, Supabase, Netlify</dd>
+    <dt>Integración</dt><dd>APIs REST, OAuth 2.0, modelos de lenguaje</dd>
+    <dt>Idiomas</dt><dd>Español nativo, inglés básico (lectura técnica)</dd>
+  </dl>
+</section>
+</main>
+</body>
+</html>
