@@ -167,7 +167,8 @@ footer{border-top:1px solid var(--linea)}
   <p class="sub">Precios en pesos colombianos. Pagas el 50 % al empezar y el 50 % al entregar. El precio final se confirma después de ver tu negocio.</p>
   <div class="grid">
     <div class="card"><span class="tag">Para empezar</span><h3>Inventario en orden</h3><div class="precio">$400.000 <small>desde</small></div><p>Para saber qué tienes.</p>
-      <ul><li>Conteo completo por zonas</li><li>Archivo con referencia, talla, color, cantidad y precio</li><li>Reporte del valor de tu inventario</li></ul></div>
+      <p id="temporada"><strong>Hasta el 14 de enero: $200.000</strong> (hasta 300 productos).</p>
+<ul><li>Conteo completo por zonas</li><li>Archivo con referencia, talla, color, cantidad y precio</li><li>Reporte del valor de tu inventario</li></ul></div>
     <div class="card dest"><span class="tag">El más completo</span><h3>Negocio en línea</h3><div class="precio">$1.450.000 <small>desde</small></div><p>Inventario contado + sistema funcionando.</p>
       <ul><li>Todo lo de «Inventario en orden»</li><li>Tienda en línea, caja, inventario, clientes y fiados</li><li>Productos cargados</li><li>Capacitación de 2 horas</li><li>1 mes de acompañamiento incluido</li></ul></div>
     <div class="card"><span class="tag">Mensual</span><h3>Acompañamiento</h3><div class="precio">$80.000 <small>al mes</small></div><p>Para que no se desordene otra vez.</p>
@@ -216,6 +217,9 @@ footer{border-top:1px solid var(--linea)}
 <footer>Surtido, de Rumbo Pro · Medellín y Valle de Aburrá</footer>
 <a class="flota wa" href="#" data-msg="Hola, vi la página de Surtido y quiero más información" aria-label="Escribir por WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg><span>WhatsApp</span></a>
 <script>
+// El precio de temporada se quita solo al pasar el 14 de enero (hora de Colombia).
+const temporada = Date.now() < Date.parse("2027-01-15T00:00:00-05:00");
+if (!temporada) document.getElementById("temporada").remove();
 // Tu número con 57 adelante, sin espacios ni +. Es el único lugar que hay que cambiar.
 const WHATSAPP = "573116698729";
 const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
@@ -224,7 +228,7 @@ document.querySelectorAll("a.wa").forEach(a => { a.href = wa(a.dataset.msg); a.t
 const f = document.getElementById("diag"), reco = document.getElementById("reco");
 function plan() {
   const d = Object.fromEntries(new FormData(f));
-  const nombre = d.quiere === "inv" ? "Inventario en orden (desde $400.000)" : "Negocio en línea (desde $1.450.000)";
+  const nombre = d.quiere === "inv" ? "Inventario en orden (" + (temporada ? "$200.000 de temporada, hasta 300 productos" : "desde $400.000") + ")" : "Negocio en línea (desde $1.450.000)";
   const extra = d.refs === "3" ? " Con más de 600 productos el precio se ajusta después de la visita." : "";
   reco.textContent = "Te recomendamos: " + nombre + "." + extra;
   return { d, nombre };
