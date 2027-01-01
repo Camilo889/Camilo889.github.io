@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Surtido · Tu negocio en orden: inventario, caja y tienda en línea</title>
+<meta name="claude:search" content="Página de venta de un servicio para ordenar pequeños negocios: conteo de inventario, caja, fiados y tienda en línea con pedidos por WhatsApp. Muestra planes con precios en pesos, un cuestionario para elegir plan y preguntas frecuentes. Estilo azul oscuro con detalles dorados, tipo landing page.">
+<meta name="description" content="Contamos tu inventario y dejamos tu negocio funcionando con caja, inventario por talla y color, fiados y tienda en línea con pedidos por WhatsApp. Medellín y Valle de Aburrá.">
+<!-- Vista previa cuando se comparte el enlace por WhatsApp/Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Surtido · Tu negocio en orden">
+<meta property="og:description" content="Inventario contado, caja, fiados y tienda en línea con pedidos por WhatsApp. Visita sin costo en Medellín y Valle de Aburrá.">
+<meta name="theme-color" content="#0f1d33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6fed'/%3E%3Crect x='11' y='22' width='42' height='28' rx='5' fill='%23fff'/%3E%3Cpath d='M24 42l8-8 8 8' fill='none' stroke='%232f6fed' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+:root{--azul:#2f6fed;--azul2:#7fb2ff;--tinta:#0f1d33;--suave:#55657d;--fondo:#f6f8fc;--oro:#c89b3c;--linea:#e3e8f2}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--tinta);background:var(--fondo)}
+a{color:var(--azul)}
+.w{max-width:1040px;margin:auto;padding:0 20px}
+header{background:linear-gradient(160deg,#0f1d33,#17305c);color:#fff;padding:22px 0 70px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.logo i{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--azul2),var(--azul));box-shadow:0 0 0 2px rgba(200,155,60,.6)}
+.cta{display:inline-block;background:linear-gradient(135deg,#f0d58c,var(--oro));color:#1b1405;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px}
+.cta.alt{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:56px 0 14px;max-width:760px}
+.hero p{font-size:19px;color:#c9d6ee;max-width:640px;margin:0 0 26px}
+.hero .bt{display:flex;gap:10px;flex-wrap:wrap}
+section{padding:56px 0}
+h2{font-size:30px;margin:0 0 8px}
+.sub{color:var(--suave);margin:0 0 26px;max-width:680px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:20px;box-shadow:0 8px 24px -18px rgba(15,29,51,.4)}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--suave)}
+.dolor .card{border-top:3px solid #e5484d}
+.pasos{counter-reset:p}.pasos .card{position:relative;padding-top:44px}
+.pasos .card::before{counter-increment:p;content:counter(p);position:absolute;top:14px;left:20px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#1b1405;background:linear-gradient(135deg,#f0d58c,var(--oro))}
+.planes .card{display:flex;flex-direction:column}
+.planes .card.dest{border:2px solid var(--oro)}
+.precio{font-size:28px;font-weight:800;margin:8px 0 2px}
+.precio small{font-size:14px;font-weight:500;color:var(--suave)}
+.planes ul{padding-left:18px;margin:12px 0 0;color:var(--tinta)}.planes li{margin:5px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:var(--oro);margin-bottom:4px}
+.piloto{background:#fff;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.lista{columns:2;column-gap:30px;padding-left:18px}.lista li{margin:6px 0;break-inside:avoid}
+details{background:#fff;border:1px solid var(--linea);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:650}
+.final{background:linear-gradient(160deg,#0f1d33,#17305c);color:#fff;text-align:center}
+.final p{color:#c9d6ee}
+footer{padding:22px 0;color:var(--suave);font-size:14px;text-align:center}
+.confia{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#c9d6ee;font-size:15px}.confia span::before{content:"✓ ";color:var(--oro);font-weight:700}
+.mock{background:#fff;border:1px solid var(--linea);border-radius:18px;padding:16px;box-shadow:0 14px 30px -20px rgba(15,29,51,.5)}
+.mock b.t{display:block;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--suave);margin-bottom:10px}
+.fila{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--linea);font-size:15px}.fila:last-child{border:0}
+.fila.tot{font-weight:800;font-size:17px}
+.pill{font-size:12px;font-weight:700;padding:2px 8px;border-radius:20px;background:#e9f0ff;color:var(--azul)}.pill.bajo{background:#fdecec;color:#c62f34}
+.nota{font-size:13px;color:var(--suave);margin-top:12px}
+form.diag{background:#fff;border:1px solid var(--linea);border-radius:14px;padding:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+form.diag label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:15px}
+form.diag input,form.diag select{font:inherit;padding:10px 12px;border:1px solid #c9d3e3;border-radius:10px;background:#fff}
+form.diag .full{grid-column:1/-1}
+form.diag button{border:0;cursor:pointer;font:inherit}
+#reco{grid-column:1/-1;margin:0;font-weight:600}
+.flota{position:fixed;right:18px;bottom:18px;z-index:9;display:flex;align-items:center;gap:8px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:40px;box-shadow:0 10px 24px -8px rgba(0,0,0,.4)}
+.quien{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+@media (max-width:640px){.lista{columns:1}.quien{grid-template-columns:1fr}.flota span{display:none}}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--oro);outline-offset:2px}
+/* Acabado de gala (2026-12-25) */
+:root{--fondo:#f8f6f1;--linea:#e8e2d6;--oro:#b08d45}
+h1,h2,.precio,.card h3,summary,.logo{font-family:"Cormorant Garamond","Sitka Display","Palatino Linotype",Georgia,serif;font-variant-numeric:lining-nums}
+header{background:radial-gradient(80% 120% at 85% 0,#24447a,#0f1d33 60%);border-bottom:2px solid var(--oro);padding-bottom:84px}
+.logo{font-size:20px;letter-spacing:.2em}
+h1{font-size:clamp(36px,6.4vw,62px);font-weight:600;line-height:1.05}
+section{padding:72px 0}
+h2{font-size:clamp(30px,4.6vw,42px);font-weight:700;text-align:center}
+h2::after{content:"";display:block;width:60px;height:2px;margin:14px auto 0;background:var(--oro)}
+.sub{text-align:center;margin-inline:auto;margin-bottom:36px}
+.card{border-radius:8px;padding:26px;box-shadow:0 20px 40px -34px #0f1d3380}
+.card h3{font-size:23px;font-weight:700}
+.dolor .card{border-top:2px solid #b4535a}
+.planes .card.dest{border:1px solid var(--oro);box-shadow:0 26px 50px -30px #b08d4580}
+.precio{font-size:40px;font-weight:700}
+.tag{letter-spacing:.2em;font-size:11px}
+.cta{border-radius:4px;letter-spacing:.06em;font-size:15px}
+.pasos .card{padding-top:66px}.pasos .card::before{width:32px;height:32px;top:20px;left:26px}
+details,form.diag,.mock{border-radius:8px}
+summary{font-size:21px;font-weight:700}
+.final{background:radial-gradient(70% 130% at 50% 0,#24447a,#0f1d33 65%);border-top:2px solid var(--oro)}
+footer{border-top:1px solid var(--linea)}
+@media (max-width:640px){section{padding:48px 0}.card{padding:20px}.pasos .card{padding-top:62px}.pasos .card::before{left:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="w top"><div class="logo"><i></i>Surtido</div><a class="cta alt" href="#hablemos">Hablemos</a></div>
+  <div class="w hero">
+    <h1>Tu negocio en orden: sabes qué tienes, qué vendes y quién te debe.</h1>
+    <p>Contamos tu inventario y lo dejamos funcionando en un sistema sencillo: caja, inventario por talla y color, fiados y una tienda en línea que te manda los pedidos por WhatsApp.</p>
+    <div class="bt"><a class="cta" href="#diagnostico">¿Qué plan me sirve?</a><a class="cta alt" href="#planes">Ver planes</a></div>
+    <div class="confia"><span>Visita sin costo</span><span>Pagas 50 % al empezar y 50 % al entregar</span><span>Las cuentas y los datos quedan a tu nombre</span></div>
+  </div>
+</header>
+
+<section class="dolor"><div class="w">
+  <h2>¿Te suena esto?</h2>
+  <p class="sub">Les pasa a muchos almacenes y tiendas de barrio que todavía llevan todo en cuaderno o de memoria.</p>
+  <div class="grid">
+    <div class="card"><h3>No sabes cuánto tienes</h3><p>Te piden una talla y hay que buscar por toda la bodega. Compras de más de lo que no se vende y te quedas sin lo que sí.</p></div>
+    <div class="card"><h3>La caja no cuadra</h3><p>Al final del día no sabes cuánto vendiste en efectivo, cuánto por Nequi y cuánto quedó fiado.</p></div>
+    <div class="card"><h3>Los fiados se pierden</h3><p>Anotados en un cuaderno, sin fecha ni saldo claro. Cobrar se vuelve incómodo.</p></div>
+    <div class="card"><h3>No vendes por internet</h3><p>Tus clientes te escriben por WhatsApp preguntando qué hay, y tú mandando fotos una por una.</p></div>
+  </div>
+</div></section>
+
+<section class="pasos"><div class="w">
+  <h2>Cómo lo hacemos</h2>
+  <p class="sub">Sin que tengas que aprender programas complicados ni cerrar el negocio.</p>
+  <div class="grid">
+    <div class="card"><h3>Contamos tu inventario</h3><p>Vamos por zonas, referencia por referencia, con talla, color y precio. Al final tienes un archivo con todo lo que tienes y cuánto vale.</p></div>
+    <div class="card"><h3>Montamos tu sistema</h3><p>Tienda en línea, caja e inventario conectados. Cargamos tus productos y lo dejamos a tu nombre: los datos y las cuentas son tuyos.</p></div>
+    <div class="card"><h3>Te enseñamos a usarlo</h3><p>Una capacitación práctica para ti y tus trabajadores: vender, recibir pedidos, contar stock y cuadrar la caja.</p></div>
+    <div class="card"><h3>Te acompañamos</h3><p>Con el plan mensual resolvemos dudas por WhatsApp, revisamos el inventario y hacemos cambios pequeños.</p></div>
+  </div>
+</div></section>
+
+<section class="piloto"><div class="w">
+  <h2>Lo que queda funcionando</h2>
+  <p class="sub">El sistema ya se está montando en un almacén de ropa y hogar del Valle de Aburrá, nuestro primer caso.</p>
+  <ul class="lista">
+    <li>Tienda en línea con carrito; el pedido te llega por WhatsApp</li>
+    <li>Pagos por Bancolombia, Nequi, Daviplata o contra entrega</li>
+    <li>Caja del día: efectivo, transferencias y fiados</li>
+    <li>Inventario por talla y color que baja solo al vender</li>
+    <li>Clientes y fiados con saldo y fecha</li>
+    <li>Cupones de descuento</li>
+    <li>Vista de trabajador y de administrador (cada uno ve lo suyo)</li>
+    <li>Carga rápida, importar desde Excel y conteo de stock</li>
+    <li>Resumen de ventas para saber qué se mueve</li>
+    <li>Funciona en el celular y en el computador</li>
+  </ul>
+  <h3 style="margin:34px 0 14px">Así se ve en tu celular</h3>
+  <div class="grid">
+    <div class="mock"><b class="t">Caja de hoy</b>
+      <div class="fila"><span>Efectivo</span><span>$412.000</span></div>
+      <div class="fila"><span>Nequi / transferencia</span><span>$268.500</span></div>
+      <div class="fila"><span>Fiado</span><span>$85.000</span></div>
+      <div class="fila tot"><span>Vendido</span><span>$765.500</span></div></div>
+    <div class="mock"><b class="t">Inventario · Blusa lino</b>
+      <div class="fila"><span>Talla S · Blanco</span><span class="pill">7</span></div>
+      <div class="fila"><span>Talla M · Blanco</span><span class="pill">4</span></div>
+      <div class="fila"><span>Talla M · Negro</span><span class="pill bajo">1 · pedir</span></div>
+      <div class="fila"><span>Talla L · Negro</span><span class="pill">5</span></div></div>
+    <div class="mock"><b class="t">Fiados</b>
+      <div class="fila"><span>Doña Marta · 2 dic.</span><span>$60.000</span></div>
+      <div class="fila"><span>Jorge · 9 dic.</span><span>$25.000</span></div>
+      <div class="fila"><span>Luz Elena · 14 dic.</span><span>$48.000</span></div>
+      <div class="fila tot"><span>Te deben</span><span>$133.000</span></div></div>
+  </div>
+  <p class="nota">Datos de ejemplo. En la visita te lo mostramos funcionando en el celular.</p>
+</div></section>
+
+<section id="planes" class="planes"><div class="w">
+  <h2>Planes</h2>
+  <p class="sub">Precios en pesos colombianos. Pagas el 50 % al empezar y el 50 % al entregar. El precio final se confirma después de ver tu negocio.</p>
+  <div class="grid">
+    <div class="card"><span class="tag">Para empezar</span><h3>Inventario en orden</h3><div class="precio">$400.000 <small>desde</small></div><p>Para saber qué tienes.</p>
+      <ul><li>Conteo completo por zonas</li><li>Archivo con referencia, talla, color, cantidad y precio</li><li>Reporte del valor de tu inventario</li></ul></div>
+    <div class="card dest"><span class="tag">El más completo</span><h3>Negocio en línea</h3><div class="precio">$1.450.000 <small>desde</small></div><p>Inventario contado + sistema funcionando.</p>
+      <ul><li>Todo lo de «Inventario en orden»</li><li>Tienda en línea, caja, inventario, clientes y fiados</li><li>Productos cargados</li><li>Capacitación de 2 horas</li><li>1 mes de acompañamiento incluido</li></ul></div>
+    <div class="card"><span class="tag">Mensual</span><h3>Acompañamiento</h3><div class="precio">$80.000 <small>al mes</small></div><p>Para que no se desordene otra vez.</p>
+      <ul><li>Soporte por WhatsApp</li><li>Revisión de inventario una vez al mes</li><li>Copia de seguridad</li><li>Cambios pequeños</li></ul></div>
+  </div>
+  <div class="card" style="margin-top:16px"><span class="tag">Complemento</span><h3>Asistente de WhatsApp</h3><p>Responde solo las preguntas de siempre (horario, precios, qué hay en tu talla) y te pasa la conversación cuando hace falta una persona (en pruebas). Se suma a cualquier plan; lo cotizamos en la visita.</p></div>
+</div></section>
+
+<section id="diagnostico"><div class="w">
+  <h2>¿Qué plan me sirve?</h2>
+  <p class="sub">Responde 6 preguntas y nos llega tu mensaje por WhatsApp. No guardamos nada en esta página.</p>
+  <form class="diag" id="diag">
+    <label>Nombre del negocio<input name="negocio" required maxlength="60" autocomplete="organization"></label>
+    <label>¿Qué vendes?<select name="tipo"><option>Ropa</option><option>Hogar</option><option>Ropa y hogar</option><option>Belleza</option><option>Miscelánea</option><option>Otro</option></select></label>
+    <label>¿Cuántos productos distintos, más o menos?<select name="refs"><option value="1">Menos de 200</option><option value="2">Entre 200 y 600</option><option value="3">Más de 600</option></select></label>
+    <label>¿En qué barrio o municipio?<input name="lugar" required maxlength="40"></label>
+    <label>¿Qué quieres resolver primero?<select name="quiere"><option value="inv">Saber qué tengo (inventario)</option><option value="todo">Caja, fiados y vender por internet</option></select></label>
+    <label>¿Fías a tus clientes?<select name="fia"><option>Sí</option><option>No</option></select></label>
+    <p id="reco" aria-live="polite"></p>
+    <div class="full"><a class="cta" id="enviar" href="https://wa.me/573116698729" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
+  </form>
+</div></section>
+
+<section class="piloto"><div class="w quien">
+  <div><h2>Quién te atiende</h2>
+  <p>Soy Camilo, estudiante de Ingeniería de Software y técnico en programación. Trabajo con Python, bases de datos y páginas web, y monté este sistema para un almacén de ropa y hogar del Valle de Aburrá. Voy yo mismo a tu negocio, hago el conteo contigo y te dejo todo funcionando.</p></div>
+  <div class="card"><h3>Mi compromiso</h3><p>La visita no cuesta nada ni te obliga a comprar. Las cuentas se crean a tu nombre y, si un día dejas el acompañamiento, el sistema sigue siendo tuyo.</p></div>
+</div></section>
+
+<section><div class="w">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Tengo que pagar algo más?</summary><p>El sistema usa servicios gratuitos para negocios pequeños. Si algún día creces mucho, o quieres un dominio propio (tunegocio.com), ese costo es aparte y queda a tu nombre. Te lo avisamos antes. Esos planes gratuitos tienen límites y sus condiciones pueden cambiar.</p></details>
+  <details><summary>¿Y si no sé de computadores?</summary><p>Por eso incluimos la capacitación. Se usa como WhatsApp: botones grandes y pocos pasos.</p></details>
+  <details><summary>¿Los datos de mi negocio de quién son?</summary><p>Tuyos. Las cuentas se crean a tu nombre y puedes llevarte tus datos cuando quieras.</p></details>
+  <details><summary>¿Cuánto se demora?</summary><p>Depende del tamaño del inventario. Calculamos que un almacén pequeño se cuenta en uno o dos días; la fecha de entrega te la confirmo en la propuesta.</p></details>
+  <details><summary>¿Cómo pago?</summary><p>Por transferencia, Nequi o en efectivo: 50 % al empezar y 50 % el día que te entregamos el sistema funcionando. El acompañamiento mensual se paga mes a mes y lo puedes cancelar cuando quieras.</p></details>
+  <details><summary>¿Tengo que cerrar el negocio para el conteo?</summary><p>No. Contamos por zonas, en las horas de menos movimiento o antes de abrir.</p></details>
+  <details><summary>¿Qué no incluye?</summary><p>Fotos profesionales, publicidad pagada, pago con tarjeta en línea y desarrollos a la medida. Si los necesitas, lo cotizamos aparte.</p></details>
+</div></section>
+
+<section id="hablemos" class="final"><div class="w">
+  <h2>¿Hablamos 10 minutos?</h2>
+  <p>Te visitamos, miramos tu negocio y te decimos qué plan te sirve. Sin compromiso.</p>
+  <a class="cta wa" href="#" data-msg="Hola, quiero ordenar el inventario de mi negocio">Escribir por WhatsApp</a>
+</div></section>
+<footer>Surtido, de Rumbo Pro · Medellín y Valle de Aburrá</footer>
+<a class="flota wa" href="#" data-msg="Hola, vi la página de Surtido y quiero más información" aria-label="Escribir por WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.3.3c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6 0l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.3z"/></svg><span>WhatsApp</span></a>
+<script>
+// Tu número con 57 adelante, sin espacios ni +. Es el único lugar que hay que cambiar.
+const WHATSAPP = "573116698729";
+const wa = t => "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(t);
+document.querySelectorAll("a.wa").forEach(a => { a.href = wa(a.dataset.msg); a.target = "_blank"; a.rel = "noopener"; });
+
+const f = document.getElementById("diag"), reco = document.getElementById("reco");
+function plan() {
+  const d = Object.fromEntries(new FormData(f));
+  const nombre = d.quiere === "inv" ? "Inventario en orden (desde $400.000)" : "Negocio en línea (desde $1.450.000)";
+  const extra = d.refs === "3" ? " Con más de 600 productos el precio se ajusta después de la visita." : "";
+  reco.textContent = "Te recomendamos: " + nombre + "." + extra;
+  return { d, nombre };
+}
+f.addEventListener("change", plan);
+// Enlace real y no window.open: dentro de claude.ai las ventanas abiertas con código no abren.
+const enviar = document.getElementById("enviar");
+enviar.addEventListener("click", e => {
+  if (!f.reportValidity()) return e.preventDefault();
+  const { d, nombre } = plan();
+  const refs = { 1: "menos de 200", 2: "entre 200 y 600", 3: "más de 600" }[d.refs];
+  enviar.href = wa(`Hola, quiero ordenar mi negocio.
+Negocio: ${d.negocio}
+Vendo: ${d.tipo}
+Productos distintos: ${refs}
+Lugar: ${d.lugar}
+¿Fío?: ${d.fia}
+Me interesa: ${nombre}`);
+});
+f.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.matches("input")) { e.preventDefault(); enviar.click(); } });
+plan();
+</script>
+</body>
+</html>
